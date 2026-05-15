@@ -37,3 +37,29 @@ This happens because the program uses "tokio::select!" in both the server and cl
 server can wait for new messages from a client and broadcast messages to that client at
 the same time. The client can also wait for keyboard input and incoming websocket
 messages at the same time.
+
+## Modifying Port
+
+The websocket port was changed from "2000" to "8080".
+
+There are two sides that must use the same port:
+
+1. The server side is defined in "src/bin/server.rs":
+
+TcpListener::bind("127.0.0.1:8080")
+On line 43
+
+2. The client side is defined in "src/bin/client.rs":
+
+ClientBuilder::from_uri(Uri::from_static("ws://127.0.0.1:8080"))
+On line 13
+
+The websocket protocol is defined in the client URI with the "ws://" prefix. The server
+does not write "ws://" directly because it first accepts a normal TCP connection with
+"TcpListener", then upgrades that connection into a websocket using:
+
+ServerBuilder::new().accept(socket).await
+
+The application still uses the same websocket protocol. Only the port number changed.
+If the server and client use different ports, the client cannot connect because it will be
+looking for the websocket server in the wrong place.
