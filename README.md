@@ -6,7 +6,7 @@ Open one terminal for the server:
 
 cargo run --bin server
 
-The server will listen on `127.0.0.1:2000`
+The server will listen on `127.0.0.1:8080`
 
 After that, open other terminals for clients:
 
@@ -63,3 +63,25 @@ ServerBuilder::new().accept(socket).await
 The application still uses the same websocket protocol. Only the port number changed.
 If the server and client use different ports, the client cannot connect because it will be
 looking for the websocket server in the wrong place.
+
+## Small Changes, Add Information to Client
+
+I modified the client output so received messages are easier to understand. When a client starts, it now prints:
+
+Nando's Komputer - From server: Welcome to chat! Type a message
+
+When the client receives a broadcast message from the server, it now prints:
+
+Nando's Komputer - From server: 127.0.0.1:xxxxx: message
+
+The "127.0.0.1:xxxxx" part is the sender address added by the server.
+
+I also changed the server log from:
+
+From 127.0.0.1:xxxxx: message
+
+to:
+
+From client 127.0.0.1:xxxxx: message
+
+This makes the server terminal clearer because it shows that the message came from a client connection. The message flow is still the same: client sends text to the server, the server broadcasts it, and every connected client prints the message with the sender information.

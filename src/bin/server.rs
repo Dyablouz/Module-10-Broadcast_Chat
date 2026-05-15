@@ -21,7 +21,7 @@ async fn handle_connection(
             Some(msg) = ws_stream.next() => {
                 let msg = msg?;
                 if let Some(text) = msg.as_text() {
-                    println!("From {addr}: {text}");
+                    println!("From client {addr}: {text}");
                     bcast_tx.send(format!("{addr}: {text}"))?;
                 }
             }

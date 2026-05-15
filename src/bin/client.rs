@@ -17,6 +17,8 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let stdin = tokio::io::stdin();
     let mut stdin = BufReader::new(stdin).lines();
 
+    println!("Nando's Komputer - From server: Welcome to chat! Type a message");
+
     loop {
         tokio::select! {
             line = stdin.next_line() => {
@@ -28,7 +30,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
             Some(msg) = ws_stream.next() => {
                 let msg = msg?;
                 if let Some(text) = msg.as_text() {
-                    println!("{text}");
+                    println!("Nando's Komputer - From server: {text}");
                 }
             }
             else => break,
